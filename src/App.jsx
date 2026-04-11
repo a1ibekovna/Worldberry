@@ -32,7 +32,7 @@ function App() {
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState('all');
 
-  const [page, setPage] = useState('home'); 
+  const [page, setPage] = useState('home');
 
   const catalogRef = useRef(null);
 
@@ -73,7 +73,7 @@ function App() {
     setCart(prev => prev.filter(item => item.id !== id));
     showToast('Товар удалён из корзины');
   }
-  // Переход к оформлению
+
   function handleGoToCheckout() {
     setCartOpen(false);
     setCheckoutOpen(true);
@@ -136,6 +136,17 @@ function App() {
           </button>
         </div>
       </header>
+      <nav class="bottom-nav">
+        <a class="bottom-nav-item" onClick={goHome}>
+          <span class="bottom-nav-label active">Главная</span>
+        </a>
+        <a class="bottom-nav-item" onClick={scrollToCatalog}>
+          <span class="bottom-nav-label ">Каталог</span>
+        </a>
+        <a class="bottom-nav-item" onClick={goAbout}>
+          <span class="bottom-nav-label">О нас</span>
+        </a>
+      </nav>
 
       {page === 'about' && (
         <main className="page">
@@ -268,9 +279,8 @@ function App() {
               Выращиваем сами, доставляем быстро. С 2018 года.
             </p>
             <div className="footer-socials">
-              <a href="#" className="footer-social">Instagram</a>
-              <a href="#" className="footer-social">WhatsApp</a>
-              <a href="#" className="footer-social">Telegram</a>
+              <a href="https://wa.me/996228905699" target="_blank" className="footer-social">WhatsApp</a>
+              <a href="https://t.me/yagodatmn" target="_blank" rel="noopener noreferrer" className="footer-social">Telegram</a>
             </div>
           </div>
 

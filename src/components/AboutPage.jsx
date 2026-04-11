@@ -23,93 +23,54 @@ function AboutPage() {
             <div className="about-section">
                 <h2 className="about-section-title">Наша история</h2>
                 <div className="about-cards">
-
                     <div className="about-card">
                         <div className="about-card-year">2018</div>
                         <div className="about-card-text">
                             <h3>Всё началось с одного поля</h3>
-                            <p>
-                                Основатель компании Айбек Базарчиев начал выращивать клубнику
-                                на небольшом участке в Кеминском районе Чуйской области.
-                                Первый урожай разошёлся за один день на местном рынке —
-                                и это подтолкнуло к большой идее.
-                            </p>
+                            <p>Основатель компании Айбек Базарчиев начал выращивать клубнику на небольшом участке в Кеминском районе Чуйской области. Первый урожай разошёлся за один день на местном рынке — и это подтолкнуло к большой идее.</p>
                         </div>
                     </div>
-
                     <div className="about-card">
                         <div className="about-card-year">2020</div>
                         <div className="about-card-text">
                             <h3>Расширение садов</h3>
-                            <p>
-                                К команде присоединились местные фермеры из сёл Кант и Токмок.
-                                Площадь плантаций выросла до 12 гектаров. Добавились малина,
-                                смородина и голубика. Появилась своя система полива без химикатов.
-                            </p>
+                            <p>К команде присоединились местные фермеры из сёл Кант и Токмок. Площадь плантаций выросла до 12 гектаров. Добавились малина, смородина и голубика. Появилась своя система полива без химикатов.</p>
                         </div>
                     </div>
-
                     <div className="about-card">
                         <div className="about-card-year">2022</div>
                         <div className="about-card-text">
                             <h3>Запуск доставки</h3>
-                            <p>
-                                Мы запустили онлайн-заказы и доставку по всему Бишкеку.
-                                Свежие ягоды прямо с нашей фермы — без посредников.
-                                От грядки до вашего стола за один день.
-                            </p>
+                            <p>Мы запустили онлайн-заказы и доставку по всему Бишкеку. Свежие ягоды прямо с нашей фермы — без посредников. От грядки до вашего стола за один день.</p>
                         </div>
                     </div>
-
                     <div className="about-card">
                         <div className="about-card-year">2024</div>
                         <div className="about-card-text">
                             <h3>WorldBerry сегодня</h3>
-                            <p>
-                                В нашей команде 35 человек, плантации занимают 28 гектаров.
-                                Мы поставляем ягоды в рестораны Бишкека, кондитерские и
-                                частным покупателям. Каждый год — новые сорта и новые радости.
-                            </p>
+                            <p>В нашей команде 35 человек, плантации занимают 28 гектаров. Мы поставляем ягоды в рестораны Бишкека, кондитерские и частным покупателям. Каждый год — новые сорта и новые радости.</p>
                         </div>
                     </div>
-
                 </div>
             </div>
-
             <div className="about-section about-section-colored">
-                <h2 className="about-section-title">Чем мы занимаемся</h2>
-                <div className="about-features">
-
-                    <div className="about-feature">
-                        <h3>Выращиваем сами</h3>
-                        <p>Все ягоды растут на наших полях в Чуйской долине. Никаких посредников — от земли прямо к вам.</p>
-                    </div>
-
-                    <div className="about-feature">
-                        <h3>Без химии</h3>
-                        <p>Мы не используем пестициды. Только натуральные методы — как делали наши деды.</p>
-                    </div>
-
-                    <div className="about-feature">
-                        <h3>Свежесть гарантирована</h3>
-                        <p>После сбора ягоды хранятся в холодильных камерах и доставляются в тот же день. Никакой заморозки.</p>
-                    </div>
-
-                    <div className="about-feature">
-                        <h3>Чуйская долина</h3>
-                        <p>Наши сады у подножия Тянь-Шаня. Чистый воздух, горная вода и плодородная почва — лучшие условия.</p>
-                    </div>
-
-                    <div className="about-feature">
-                        <h3>Местные рабочие места</h3>
-                        <p>Мы даём работу жителям сёл Кант, Токмок и Кемин. 35 семей кормятся с нашей фермы.</p>
-                    </div>
-
-                    <div className="about-feature">
-                        <h3>Оптовые поставки</h3>
-                        <p>Поставляем ягоды в рестораны, кафе и кондитерские Бишкека. Для опта — отдельные условия.</p>
-                    </div>
-
+                <h2 className="about-section-title">Посмотрите, как мы работаем</h2>
+                <p className="about-video-desc">
+                    Живая ферма, настоящие ягоды и люди, которые вкладывают душу в каждый урожай. Мы открыты — смотрите сами.
+                </p>
+                <div className="about-video-wrapper">
+                    <iframe
+                        src="https://www.youtube.com/embed/Zy14YBGEzGQ"
+                        title="WorldBerry — наша ферма"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                    />
+                </div>
+                <div className="about-video-tags">
+                    <span className="about-video-tag">Свежий сбор</span>
+                    <span className="about-video-tag">Без химии</span>
+                    <span className="about-video-tag">Доставка в день заказа</span>
+                    <span className="about-video-tag">Чуйская долина</span>
                 </div>
             </div>
 
@@ -164,6 +125,7 @@ function AboutPage() {
                     </div>
                 </div>
             </div>
+
             <div>
                 <iframe
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d93570.75523305178!2d74.39408504335941!3d42.871026799999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x389ec977aa4e5d91%3A0xc80f1c6c4081e21a!2z0JfQtdC70LXQvdGL0Lkg0YHQsNC0!5e0!3m2!1sru!2skg!4v1774690902691!5m2!1sru!2skg"

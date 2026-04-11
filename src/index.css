@@ -1488,6 +1488,86 @@ body {
   to   { opacity: 0; }
 }
 
+@media (max-width: 820px) {
+  .header { padding: 0 16px; }
+  .header-inner { height: 56px; }
+  
+  .header-nav { display: none; } 
+
+  .cart-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  
+}
+
+.bottom-nav {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  .bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 150;
+    background: white;
+    border-top: 1px solid #ffe4e8;
+    padding: 8px 0 16px;
+    align-items: center;
+  }
+
+  .bottom-nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .bottom-nav-label {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: 700;
+    color: #6b6b80;
+  }
+
+  .bottom-nav-label.active {
+    color: #e63946;
+  }
+
+  .bottom-nav-cart-badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background: #1a1a2e;
+    color: white;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid white;
+  }
+
+  .page {
+    padding-bottom: 90px;
+  }
+}
+
+
+
+
 @media (max-width: 1100px) {
   .berry-card { flex: 0 0 calc(33% - 14px); }
 }
@@ -1502,16 +1582,26 @@ body {
 }
 
 @media (max-width: 820px) {
+  .search-wrap { padding: 10px 16px; }
+  .page        { padding: 0 12px 90px; }
+  .hero        { padding: 24px 20px; margin: 12px 0; border-radius: 20px; }
+  .hero-title  { font-size: 28px;}
+  .hero-img-main {display: none;}
+  
   .berry-card  { flex: 0 0 calc(50% - 10px); }
-  .hero        { flex-direction: column; text-align: center; padding: 36px 24px; }
-  .hero-images { display: none; }
-  .header-nav  { display: none; }
+  .berry-img-wrap { height: 130px; }
+  
+  .discounts-list { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+  .discount-card  { flex: 0 0 180px; }
+}
+
+@media (max-width: 480px) {
+  .berry-card { flex: 0 0 calc(50% - 10px); } 
 }
 
 @media (max-width: 560px) {
   .berry-card     { flex: 0 0 100%; }
   .discount-card  { flex: 1 1 100%; }
-  .cart-btn-label { display: none; }
   .checkout-steps { gap: 4px; }
   .step-label     { display: none; }
 }
@@ -1550,6 +1640,9 @@ body {
 }
 
 .footer-logo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   font-family: 'Playfair Display', serif;
   font-size: 26px;
   font-weight: 900;
@@ -1572,6 +1665,7 @@ body {
 .footer-socials {
   display: flex;
   gap: 10px;
+  padding-left: 40px;
   flex-wrap: wrap;
 }
 
@@ -1747,6 +1841,52 @@ body {
   line-height: 1.7;
 }
 
+
+.about-video-desc {
+  font-size: 16px;
+  color: #6b6b80;
+  margin-top: -20px;
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+
+.about-video-wrapper {
+  position: relative;
+  width: 100%;           
+  max-width: 900px;     
+  margin: 0 auto 20px;  
+  padding-top: 45%;    
+  border-radius: 16px;  
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.14);
+}
+
+.about-video-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.about-video-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.about-video-tag {
+  background: white;
+  border-radius: 50px;
+  padding: 8px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1a1a2e;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+}
+
+
 .about-features {
   display: flex;
   flex-wrap: wrap;
@@ -1761,10 +1901,6 @@ body {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
 
-.about-feature-icon {
-  font-size: 32px;
-  margin-bottom: 12px;
-}
 
 .about-feature h3 {
   font-size: 17px;
@@ -1828,12 +1964,6 @@ body {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
 
-.about-contact-icon {
-  font-size: 24px;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
 .about-contact-item strong {
   display: block;
   font-size: 15px;
@@ -1849,7 +1979,7 @@ body {
 
 @media (max-width: 820px) {
   .about-hero { flex-direction: column; padding: 36px 24px; text-align: center; }
-  .about-hero-emoji { font-size: 60px; }
+  .about-hero-img { display: none;}
   .about-title { font-size: 30px; }
   .about-feature { flex: 1 1 100%; }
   .footer-inner { gap: 32px; padding: 40px 0; }

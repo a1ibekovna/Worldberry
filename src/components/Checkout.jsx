@@ -78,7 +78,7 @@ function Checkout({ cart, onClose, onSuccess }) {
       .map(item => `${item.name} x${item.qty} — ${(item.price * item.qty).toLocaleString('ru-RU')} сом.`)
       .join('\n');
 
-    const templateParams = {
+    const templateParamsShop = {
       customer_name:    formData.name,
       customer_phone:   formData.phone,
       customer_email:   formData.email,
@@ -92,12 +92,36 @@ function Checkout({ cart, onClose, onSuccess }) {
       total:            `${(total + deliveryCost).toLocaleString('ru-RU')} сом.`,
     };
 
-    emailjs.send(
-      'service_9nmf8mq',  
-      'template_u46bcno',  
-      templateParams,
-      'C8_nBmfE9VUzaqxd2' 
-    )
+    // Письмо покупателю — подтверждение заказа
+    const templateParamsCustomer = {
+      to_email:         formData.email,
+      customer_name:    formData.name,
+      customer_phone:   formData.phone,
+      delivery_type:    formData.deliveryType === 'delivery' ? 'Курьер' : 'Самовывоз',
+      delivery_address: formData.deliveryType === 'delivery'
+        ? `${formData.city}, ${formData.address}, кв. ${formData.apartment}`
+        : 'г. Бишкек, ул. Ягодная 1, пн–вс 8:00–18:00',
+      payment_type:     formData.paymentType === 'card' ? 'Банковская карта' : 'Наличными',
+      comment:          formData.comment || 'Нет',
+      order_items:      orderItems,
+      total:            `${(total + deliveryCost).toLocaleString('ru-RU')} сом.`,
+    };
+
+    // Отправляем оба письма параллельно
+    Promise.all([
+      emailjs.send(
+        'service_9nmf8mq',
+        'template_u46bcno',
+        templateParamsShop,
+        'C8_nBmfE9VUzaqxd2'
+      ),
+      emailjs.send(
+        'service_9nmf8mq',
+        'template_customer_confirm',
+        templateParamsCustomer,
+        'C8_nBmfE9VUzaqxd2'
+      ),
+    ])
       .then(() => {
         setIsLoading(false);
         onSuccess();
@@ -176,6 +200,7 @@ function Checkout({ cart, onClose, onSuccess }) {
                     onChange={(e) => handleChange('email', e.target.value)}
                   />
                   {errors.email && <span className="error-text">{errors.email}</span>}
+                  <span className="form-hint">На этот адрес придёт подтверждение заказа</span>
                 </div>
 
                 <div className="form-group">

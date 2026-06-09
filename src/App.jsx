@@ -337,7 +337,7 @@ function App() {
             <h2>Заказ оформлен!</h2>
             <p>
               Спасибо за покупку! Ваши ягоды уже готовятся к доставке.
-              Мы отправим подтверждение на вашу почту.
+              Детали заказа придут в Telegram от @WorldBerry_bot.
             </p>
             <button className="order-close-btn" onClick={() => setOrderDone(false)}>
               Отлично!

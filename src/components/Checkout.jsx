@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import emailjs from '@emailjs/browser';
 
 function Checkout({ cart, onClose, onSuccess }) {
 
@@ -18,7 +17,7 @@ function Checkout({ cart, onClose, onSuccess }) {
   }
 
   const [formData, setFormData] = useState({
-    name: '', phone: '', email: '',
+    name: '', phone: '', telegram: '',
     city: '', address: '', apartment: '',
     deliveryType: 'delivery',
     cardNumber: '', cardName: '', cardExpiry: '', cardCvv: '',
@@ -42,7 +41,7 @@ function Checkout({ cart, onClose, onSuccess }) {
     if (stepNumber === 1) {
       if (!formData.name.trim()) currentErrors.name = 'Введите имя';
       if (!formData.phone.trim()) currentErrors.phone = 'Введите телефон';
-      if (!formData.email.includes('@')) currentErrors.email = 'Некорректный email';
+      if (!formData.telegram.trim()) currentErrors.telegram = 'Введите Telegram username';
     }
 
     if (stepNumber === 2 && formData.deliveryType === 'delivery') {
@@ -69,68 +68,58 @@ function Checkout({ cart, onClose, onSuccess }) {
   const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
   const deliveryCost = formData.deliveryType === 'delivery' && total < 1000 ? 199 : 0;
 
-  function handleSubmit() {
+  async function handleSubmit() {
     if (!validateStep(3)) return;
 
     setIsLoading(true);
 
+    const BOT_TOKEN = '8867607893:AAEWCBtKgzh6-Y8XrJkAT-GElYnZafsVzvg';
+
     const orderItems = cart
-      .map(item => `${item.name} x${item.qty} — ${(item.price * item.qty).toLocaleString('ru-RU')} сом.`)
+      .map(item => `• ${item.name} x${item.qty} — ${(item.price * item.qty).toLocaleString('ru-RU')} сом.`)
       .join('\n');
 
-    const templateParamsShop = {
-      customer_name:    formData.name,
-      customer_phone:   formData.phone,
-      customer_email:   formData.email,
-      delivery_type:    formData.deliveryType === 'delivery' ? 'Курьер' : 'Самовывоз',
-      delivery_address: formData.deliveryType === 'delivery'
-        ? `${formData.city}, ${formData.address}, кв. ${formData.apartment}`
-        : 'Самовывоз',
-      payment_type:     formData.paymentType === 'card' ? 'Банковская карта' : 'Наличными',
-      comment:          formData.comment || 'Нет',
-      order_items:      orderItems,
-      total:            `${(total + deliveryCost).toLocaleString('ru-RU')} сом.`,
-    };
+    const message = [
+      `🍓 *WorldBerry — подтверждение заказа*`,
+      ``,
+      `Привет, ${formData.name}! Ваш заказ принят ✅`,
+      ``,
+      `*Состав заказа:*`,
+      orderItems,
+      ``,
+      `*Доставка:* ${formData.deliveryType === 'delivery' ? 'Курьером' : 'Самовывоз'}`,
+      formData.deliveryType === 'delivery'
+        ? `*Адрес:* ${formData.city}, ${formData.address}${formData.apartment ? `, кв. ${formData.apartment}` : ''}`
+        : `*Адрес:* ул. Ягодная 1, пн–вс 8:00–18:00`,
+      `*Оплата:* ${formData.paymentType === 'card' ? 'Банковская карта' : 'Наличными'}`,
+      formData.comment ? `*Комментарий:* ${formData.comment}` : '',
+      ``,
+      `*Итого: ${(total + deliveryCost).toLocaleString('ru-RU')} сом.*`,
+      ``,
+      `Мы свяжемся с вами по номеру ${formData.phone} для уточнения деталей.`,
+    ].filter(Boolean).join('\n');
 
-    // Письмо покупателю — подтверждение заказа
-    const templateParamsCustomer = {
-      to_email:         formData.email,
-      customer_name:    formData.name,
-      customer_phone:   formData.phone,
-      delivery_type:    formData.deliveryType === 'delivery' ? 'Курьер' : 'Самовывоз',
-      delivery_address: formData.deliveryType === 'delivery'
-        ? `${formData.city}, ${formData.address}, кв. ${formData.apartment}`
-        : 'г. Бишкек, ул. Ягодная 1, пн–вс 8:00–18:00',
-      payment_type:     formData.paymentType === 'card' ? 'Банковская карта' : 'Наличными',
-      comment:          formData.comment || 'Нет',
-      order_items:      orderItems,
-      total:            `${(total + deliveryCost).toLocaleString('ru-RU')} сом.`,
-    };
+    try {
+      const chatId = formData.telegram.trim();
 
-    // Отправляем оба письма параллельно
-    Promise.all([
-      emailjs.send(
-        'service_9nmf8mq',
-        'template_u46bcno',
-        templateParamsShop,
-        'C8_nBmfE9VUzaqxd2'
-      ),
-      emailjs.send(
-        'service_9nmf8mq',
-        'template_customer_confirm',
-        templateParamsCustomer,
-        'C8_nBmfE9VUzaqxd2'
-      ),
-    ])
-      .then(() => {
-        setIsLoading(false);
-        onSuccess();
-      })
-      .catch((error) => {
-        setIsLoading(false);
-        alert('Ошибка отправки заказа. Попробуйте ещё раз.');
-        console.error('EmailJS error:', error);
+      await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: chatId,
+          text: message,
+          parse_mode: 'Markdown',
+        }),
       });
+
+      setIsLoading(false);
+      onSuccess();
+
+    } catch (e) {
+      console.error('Telegram error:', e);
+      alert('Ошибка отправки. Попробуйте ещё раз.');
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -190,18 +179,25 @@ function Checkout({ cart, onClose, onSuccess }) {
                   {errors.phone && <span className="error-text">{errors.phone}</span>}
                 </div>
 
-                <div className="form-group">
-                  <label className="form-label">Email *</label>
-                  <input
-                    type="email"
-                    className={`form-input ${errors.email ? 'input-error' : ''}`}
-                    placeholder="email@example.com"
-                    value={formData.email}
-                    onChange={(e) => handleChange('email', e.target.value)}
-                  />
-                  {errors.email && <span className="error-text">{errors.email}</span>}
-                  <span className="form-hint">На этот адрес придёт подтверждение заказа</span>
+                <div className="tg-step" style={{ marginBottom: 6 }}>
+                  <span className="tg-step-num">1</span>
+                  <span className="tg-step-text">Откройте бота — он пришлёт ваш ID</span>
                 </div>
+                <a href="https://t.me/WorldBerry_bot?start=1" target="_blank" className="tg-link-btn">
+                   Открыть бота
+                </a>
+                <div className="tg-step">
+                  <span className="tg-step-num">2</span>
+                  <span className="tg-step-text">Вернитесь и вставьте ID из бота</span>
+                </div>
+                <input
+                  type="text"
+                  className={`form-input ${errors.telegram ? 'input-error' : ''}`}
+                  placeholder="Например: 123456789"
+                  value={formData.telegram}
+                  onChange={(e) => handleChange('telegram', e.target.value)}
+                />
+                {errors.telegram && <span className="error-text">{errors.telegram}</span>}
 
                 <div className="form-group">
                   <label className="form-label">Комментарий к заказу</label>

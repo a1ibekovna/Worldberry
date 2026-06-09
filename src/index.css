@@ -692,7 +692,7 @@ body {
   top: 0;
   right: 0;
   bottom: 0;
-  width: 420px;
+  max-width: 100%;
   background-color: white;
   z-index: 201;
   display: flex;
@@ -1632,7 +1632,7 @@ body {
 }
 
 .footer-col-brand {
-  flex: 2 1 260px;
+  flex: 1 1 260px;
 }
 
 .footer-col {
@@ -1991,4 +1991,52 @@ body {
   .about-card { flex-direction: column; gap: 8px; }
   .footer-bottom { flex-direction: column; text-align: center; }
   .about-number { flex: 1 1 calc(50% - 10px); }
+}
+
+
+.tg-link-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #29a8eb;
+  color: white;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+
+.tg-link-btn:hover {
+  background: #1a96d8;
+}
+
+.tg-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  margin-top: 4px;
+}
+
+.tg-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #29a8eb;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tg-step-text {
+  font-size: 13px;
+  color: #444;
+  font-weight: 500;
 }
